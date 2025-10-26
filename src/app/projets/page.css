@@ -1,0 +1,117 @@
+.projets-section {
+  min-height: 100vh;
+  padding: 5rem 10%;
+  background: radial-gradient(circle at top left, #A07856, #A07856 40%, #A07856);
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  overflow: hidden;
+  position: relative;
+}
+
+.projets-section::before {
+  content: "";
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: conic-gradient(
+    from 180deg at 50% 50%,
+    #CBB799,
+    #A07856,
+    #6F4D38,
+    transparent 70%
+  );
+  animation: rotationEffect 30s linear infinite;
+  z-index: 0;
+  filter: blur(100px);
+}
+
+/* même chose que dans la page individuel*/
+@keyframes rotationEffect {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.projets-section h1 {
+  font-size: 3rem;
+  color: transparent;
+  margin-bottom: 3rem;
+  text-align: center;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  font-weight: 900;
+  background: linear-gradient(90deg, #F5F5DC, #CBB799, #F5F5DC);
+  background-clip: text;
+  position: relative;
+  animation: titleGoingUp 1.5s ease forwards;
+}
+
+/*même chose que dans la page individuel, cependant, la titre va en haut pour donner de la variété*/
+@keyframes titleGoingUp {
+  0% {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.liste-projets {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 2.5rem;
+  width: 100%;
+  max-width: 1400px;
+  position: relative;
+}
+
+.projet-item {
+  background: #3D211A;
+  backdrop-filter: blur(15px);
+  border-radius: 20px;
+  padding: 1rem;
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+  text-align: center;
+  cursor: pointer;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.projet-item:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 40px #3D211A;
+}
+
+.projet-item img {
+  width: 100%;
+  border-radius: 15px;
+  box-shadow: 0 0 20px #0000004d;
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+.projet-item img:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 50px rgba(255, 255, 255, 0.5);
+}
+
+@media (max-width: 768px) {
+  .projets-section {
+    padding: 3rem 5%;
+  }
+
+  .projets-section h1 {
+    font-size: 2.5rem;
+  }
+
+  .liste-projets {
+    gap: 1.5rem;
+  }
+}

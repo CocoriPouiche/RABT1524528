@@ -1,0 +1,145 @@
+.projet-page {
+  min-height: 100vh;
+  padding: 5rem 10%;
+  display: flex;
+  flex-direction: row; 
+  align-items: flex-start;
+  justify-content: center;
+  gap: 4rem;
+  position: relative;
+  overflow: hidden;
+  background: #3d251e;
+  color: #fff;
+  font-family: "Poppins", sans-serif;
+}
+
+.projet-page::before {
+  content: "";
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: conic-gradient(
+    from 180deg at 50% 50%,
+    #6F4D38,
+    #3D211A,
+    #22130f,
+    transparent 70%
+  );
+  animation: rotationEffect 25s linear infinite;
+  z-index: 0;
+  filter: blur(100px);
+}
+
+/* Le keyframes de l'effet de la rotation dans le 'background' de la pages de la liste de projets, et le projet individuel.*/
+@keyframes rotationEffect {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.projet-page img {
+  width: 45%;
+  max-width: 500px;
+  border-radius: 20px;
+  box-shadow: 0 0 60px rgba(175, 175, 175, 0.4);
+  transition: transform 0.5s ease, box-shadow 0.5s ease;
+  position: relative;
+}
+
+.projet-page img:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 100px rgba(255, 255, 255, 0.7);
+}
+
+.projet-details {
+  width: 50%;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(15px);
+  border-radius: 20px;
+  padding: 2.5rem;
+  position: relative;
+  box-shadow: 0 0 40px #ffffff0d;
+  border: 1px solid #ffffff1a;
+}
+
+.projet-details h2 {
+  font-size: 1.8rem;
+  margin-top: 1rem;
+  margin-bottom: 0.8rem;
+  text-transform: uppercase;
+  color: #e2ba85;
+  position: relative;
+}
+
+.projet-details h2::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -5px;
+  width: 50px;
+  height: 3px;
+  background: linear-gradient(90deg, #e2ba85, #ffffff);
+}
+
+.projet-details p {
+  font-size: 1.15rem;
+  line-height: 1.6;
+  color: #ddd;
+  margin-bottom: 1rem;
+  animation: fadeIn 1s ease forwards;
+  opacity: 0;
+}
+
+.projet-details p:nth-of-type(1) { animation-delay: 0.3s; }
+.projet-details p:nth-of-type(2) { animation-delay: 0.6s; }
+
+@keyframes fadeIn {
+  to { opacity: 1; }
+}
+
+/* TITRE PRINCIPAL DE LA PAGE */
+.projet-page h1 {
+  font-size: 3rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 2rem;
+  background: whitesmoke;
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  position: relative;
+  animation: titleGoingDown 1.5s ease forwards;
+}
+
+/* Le titre qui va vers le bas lorsque nous arrivons sur la page*/
+@keyframes titleGoingDown {
+  0% { opacity: 0; transform: translateY(-30px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 1024px) {
+  .projet-page {
+    flex-direction: column;
+    align-items: center;
+    padding: 3rem 5%;
+    gap: 3rem;
+    text-align: center;
+  }
+
+  .projet-page img,
+  .projet-details {
+    width: 100%;
+  }
+
+  .projet-details h2 {
+    font-size: 1.5rem;
+  }
+
+  .projet-page h1 {
+    font-size: 2.5rem;
+  }
+}
